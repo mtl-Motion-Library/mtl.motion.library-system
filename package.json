@@ -1,0 +1,17 @@
+{
+  "name": "mtl-motion-library-system",
+  "private": true,
+  "description": "Creative Motion Library: Motion Package Format, SDK, content and (later) desktop app.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "validate:content": "node sdk/dist/cli.js validate-all content/packages",
+    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm validate:content"
+  }
+}

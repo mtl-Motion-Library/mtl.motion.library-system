@@ -1,0 +1,7 @@
+# Package checksums are computed over exact bytes. Never convert line endings.
+* text=auto eol=lf
+*.webp binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.jpeg binary

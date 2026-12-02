@@ -1,0 +1,29 @@
+{
+  "name": "@mtl-motion/sdk",
+  "version": "0.1.0",
+  "description": "Motion Package Format (MPF) 1.0: types, JSON Schema, validator and package tools.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./schema/*": "./schema/*"
+  },
+  "bin": { "mpf": "./dist/cli.js" },
+  "files": ["dist", "schema"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

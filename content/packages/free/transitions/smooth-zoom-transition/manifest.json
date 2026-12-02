@@ -1,0 +1,226 @@
+{
+  "format": "mpf",
+  "format_version": "1.0.0",
+  "id": "mtl.smooth-zoom-transition",
+  "name": "Smooth Zoom Transition",
+  "version": "0.1.0",
+  "publisher": {
+    "id": "mtl",
+    "name": "MTL Motion Library"
+  },
+  "category": "transition",
+  "description": "Punches into the centre of clip A, cuts at peak zoom, and settles out of clip B. Cubic ease-in on the way in, ease-out on the way out. Built only from core ComfyUI nodes.",
+  "tags": [
+    "zoom",
+    "transition",
+    "punch-in",
+    "vertical"
+  ],
+  "visibility": "free",
+  "motion": {
+    "definition": "motion/definition.json",
+    "duration_seconds": 1,
+    "fps": 24,
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "inputs": [
+      {
+        "id": "image_a",
+        "type": "image",
+        "required": true,
+        "description": "Outgoing shot. Any aspect ratio; it is centre-cropped to the output size.",
+        "bindings": [
+          {
+            "host": "comfyui",
+            "node_id": "1",
+            "input": "image"
+          }
+        ]
+      },
+      {
+        "id": "image_b",
+        "type": "image",
+        "required": true,
+        "description": "Incoming shot. Any aspect ratio; it is centre-cropped to the output size.",
+        "bindings": [
+          {
+            "host": "comfyui",
+            "node_id": "3",
+            "input": "image"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "id": "frames",
+        "type": "image-sequence",
+        "format": "webp-animated",
+        "description": "24 frames at 1080x1920, saved as an animated WebP in ComfyUI's output folder under mtl/."
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "id": "peak_scale",
+      "name": "Peak zoom",
+      "description": "How far the zoom pushes in at the cut. Baked into the per-frame crop nodes.",
+      "type": "number",
+      "scope": "build",
+      "default": 2,
+      "min": 1.2,
+      "max": 4,
+      "step": 0.1,
+      "unit": "x"
+    },
+    {
+      "id": "easing",
+      "name": "Easing",
+      "type": "enum",
+      "scope": "build",
+      "default": "cubic",
+      "options": [
+        {
+          "value": "cubic",
+          "label": "Cubic in / out"
+        }
+      ]
+    },
+    {
+      "id": "webp_quality",
+      "name": "WebP quality",
+      "type": "integer",
+      "scope": "host",
+      "default": 90,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "bindings": [
+        {
+          "host": "comfyui",
+          "node_id": "54",
+          "input": "quality"
+        }
+      ]
+    }
+  ],
+  "hosts": [
+    {
+      "adapter": "comfyui",
+      "support_type": "workflow-only",
+      "workflow": "comfyui/workflow.json",
+      "workflow_api": "comfyui/workflow_api.json",
+      "required_nodes": [
+        {
+          "class_type": "LoadImage",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageScale",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageCropV2",
+          "source": "core"
+        },
+        {
+          "class_type": "BatchImagesNode",
+          "source": "core"
+        },
+        {
+          "class_type": "SaveAnimatedWEBP",
+          "source": "core"
+        }
+      ],
+      "compatibility": {
+        "min_version": "0.47.0",
+        "tested": [
+          {
+            "host_version": "0.47.0",
+            "date": "2026-12-02",
+            "os": "linux",
+            "device": "cpu",
+            "evidence": "tests/comfyui-0.47.0-cpu.json"
+          }
+        ]
+      }
+    }
+  ],
+  "preview": {
+    "thumbnail": "preview/thumbnail.webp",
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  },
+  "dependencies": [],
+  "license": {
+    "type": "proprietary",
+    "file": "LICENSE.txt"
+  },
+  "sdk": {
+    "minimum_version": "0.1.0"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "sha256": "36560715c2f12e5f862464e1df6f3b1f83f4683563c57a3fe74ea1e69b4ede0f",
+      "size": 2069
+    },
+    {
+      "path": "CHANGELOG.md",
+      "role": "changelog",
+      "sha256": "adfb04a41727b49105091ad3f2ccedd84e227701c566aef9344d30edf4515cd4",
+      "size": 143
+    },
+    {
+      "path": "LICENSE.txt",
+      "role": "license",
+      "sha256": "d5f4636b192dd0d2a086d184373c45072a1ad04356f5ba4f4af0142d464c2516",
+      "size": 518
+    },
+    {
+      "path": "motion/definition.json",
+      "role": "motion-definition",
+      "sha256": "f24607aaceb94cf6577ad2889f3678bbb5cf4b248d80414e1fef6c51b7f4b6f4",
+      "size": 551
+    },
+    {
+      "path": "comfyui/workflow.json",
+      "role": "workflow",
+      "sha256": "ab2be0f7989fa4c050e609d75fb47801f84b042e48e58dab675df8c193d83514",
+      "size": 94366
+    },
+    {
+      "path": "comfyui/workflow_api.json",
+      "role": "workflow-api",
+      "sha256": "68d85f2bf3c4ee175faf49cae7adf169b4985ec634f8455122c6eb37b789cf84",
+      "size": 16547
+    },
+    {
+      "path": "preview/thumbnail.webp",
+      "role": "preview-thumbnail",
+      "sha256": "cc7f2af82ada41422fc29810aa8ab5818a229e1b3c147d4071b95728b4ea0b88",
+      "size": 6220
+    },
+    {
+      "path": "preview/poster.webp",
+      "role": "preview-poster",
+      "sha256": "08fabbb15e54a20343b16c1e2958debe2862581c66bbc65f990197730fb429dd",
+      "size": 350916
+    },
+    {
+      "path": "preview/preview.mp4",
+      "role": "preview-video",
+      "sha256": "d13fbb0d98c4150857fb1229e02d784c28b03fa10cccc26f6b0f4b669e00cfa7",
+      "size": 280350
+    },
+    {
+      "path": "tests/comfyui-0.47.0-cpu.json",
+      "role": "test-evidence",
+      "sha256": "15a38a3a884d349847cf35931ad5a20885f5a02e55f126cf39dc4da77cb58d60",
+      "size": 759
+    }
+  ]
+}

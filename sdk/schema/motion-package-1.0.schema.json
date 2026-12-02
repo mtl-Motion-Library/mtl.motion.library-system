@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mtl-motion-library.github.io/schemas/motion-package-1.0.schema.json",
+  "title": "Motion Package Format (MPF) 1.0 manifest",
+  "description": "Authoritative schema for manifest.json in an MPF 1.x package. See docs/standards/MPF-1.0.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "format_version",
+    "id",
+    "name",
+    "version",
+    "publisher",
+    "category",
+    "description",
+    "tags",
+    "visibility",
+    "motion",
+    "parameters",
+    "hosts",
+    "preview",
+    "dependencies",
+    "license",
+    "sdk",
+    "files"
+  ],
+  "properties": {
+    "format": { "const": "mpf" },
+    "format_version": {
+      "description": "MPF version this manifest follows. 1.x manifests are readable by any 1.x validator.",
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "id": {
+      "description": "Stable unique ID: <publisher-id>.<package-slug>. Never changes after first release.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 128
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "version": { "$ref": "#/$defs/semver" },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 48 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+      }
+    },
+    "category": {
+      "type": "string",
+      "enum": ["transition", "effect", "motion-graphic", "text-animation", "camera-motion"]
+    },
+    "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 32 }
+    },
+    "visibility": {
+      "description": "free: may be distributed publicly. premium: must only be delivered through an entitlement-checked channel.",
+      "enum": ["free", "premium"]
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration_seconds", "fps", "resolution", "inputs", "outputs"],
+      "properties": {
+        "definition": {
+          "description": "Optional motion definition (timeline, keyframes, easing) the host files were built from.",
+          "$ref": "#/$defs/relativePath"
+        },
+        "duration_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
+        "fps": { "type": "number", "exclusiveMinimum": 0, "maximum": 240 },
+        "resolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 1, "maximum": 16384 },
+            "height": { "type": "integer", "minimum": 1, "maximum": 16384 }
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/input" }
+        },
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/output" }
+        }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/parameter" }
+    },
+    "hosts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/host" }
+    },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["thumbnail"],
+      "properties": {
+        "thumbnail": { "$ref": "#/$defs/relativePath" },
+        "poster": { "$ref": "#/$defs/relativePath" },
+        "video": { "$ref": "#/$defs/relativePath" }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/dependency" }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "file"],
+      "properties": {
+        "type": { "enum": ["spdx", "proprietary"] },
+        "spdx_id": { "type": "string", "minLength": 1 },
+        "file": { "$ref": "#/$defs/relativePath" }
+      },
+      "if": { "properties": { "type": { "const": "spdx" } } },
+      "then": { "required": ["spdx_id"] }
+    },
+    "sdk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum_version"],
+      "properties": { "minimum_version": { "$ref": "#/$defs/semver" } }
+    },
+    "files": {
+      "description": "Every file in the package except manifest.json, with its role and optional SHA-256.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/file" }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 48 },
+    "relativePath": {
+      "description": "Forward-slash path relative to the package root. No absolute paths, drive letters, '..' or backslashes. Semantic checks are done by the validator.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^(?![/\\\\])(?![A-Za-z]:)(?!.*\\\\)[^\\u0000-\\u001f]+$"
+    },
+    "hostBinding": {
+      "description": "Where a value lives inside a host file, so a host adapter can set it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "node_id", "input"],
+      "properties": {
+        "host": { "const": "comfyui" },
+        "node_id": { "type": "string", "minLength": 1 },
+        "input": { "type": "string", "minLength": 1 }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "required"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "type": { "enum": ["image", "video", "image-sequence", "mask", "text", "audio"] },
+        "required": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 500 },
+        "bindings": { "type": "array", "items": { "$ref": "#/$defs/hostBinding" } }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "type": { "enum": ["image", "video", "image-sequence", "mask"] },
+        "format": { "type": "string", "maxLength": 32 },
+        "description": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type", "default", "scope"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "type": { "enum": ["number", "integer", "boolean", "enum", "color", "string"] },
+        "scope": {
+          "description": "build: baked into host files when the package is built. host: adjustable in the host through the listed bindings.",
+          "enum": ["build", "host"]
+        },
+        "default": {},
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "step": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "maxLength": 16 },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": ["string", "number", "boolean"] },
+              "label": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "bindings": { "type": "array", "items": { "$ref": "#/$defs/hostBinding" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "enum": ["number", "integer"] } } },
+          "then": { "required": ["min", "max", "step"], "properties": { "default": { "type": "number" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "integer" } } },
+          "then": { "properties": { "default": { "type": "integer" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "boolean" } } },
+          "then": { "properties": { "default": { "type": "boolean" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "enum" } } },
+          "then": { "required": ["options"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "color" } } },
+          "then": { "properties": { "default": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "string" } } },
+          "then": { "properties": { "default": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "scope": { "const": "host" } } },
+          "then": { "required": ["bindings"], "properties": { "bindings": { "type": "array", "minItems": 1 } } }
+        }
+      ]
+    },
+    "requiredNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class_type", "source"],
+      "properties": {
+        "class_type": { "type": "string", "minLength": 1 },
+        "source": {
+          "description": "core: ships with ComfyUI. custom: provided by a dependency listed in `dependencies`.",
+          "enum": ["core", "custom"]
+        },
+        "dependency": { "type": "string", "description": "ID of the dependency that provides a custom node." }
+      },
+      "if": { "properties": { "source": { "const": "custom" } } },
+      "then": { "required": ["dependency"] }
+    },
+    "testRecord": {
+      "description": "Evidence that the package was actually run on this host version.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host_version", "date", "os", "evidence"],
+      "properties": {
+        "host_version": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "format": "date" },
+        "os": { "type": "string", "minLength": 1 },
+        "device": { "type": "string" },
+        "evidence": { "$ref": "#/$defs/relativePath" }
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter", "support_type", "workflow", "required_nodes", "compatibility"],
+      "properties": {
+        "adapter": { "const": "comfyui" },
+        "support_type": { "enum": ["workflow-only", "custom-node", "hybrid"] },
+        "workflow": {
+          "description": "Editor graph (ComfyUI UI format) the user opens and edits.",
+          "$ref": "#/$defs/relativePath"
+        },
+        "workflow_api": {
+          "description": "API/prompt format for execution through the ComfyUI API. Not interchangeable with `workflow`.",
+          "$ref": "#/$defs/relativePath"
+        },
+        "required_nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/requiredNode" }
+        },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min_version", "tested"],
+          "properties": {
+            "min_version": { "type": "string", "minLength": 1 },
+            "max_version": { "type": "string", "minLength": 1 },
+            "tested": { "type": "array", "items": { "$ref": "#/$defs/testRecord" } }
+          }
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "name", "required"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$" },
+        "type": { "enum": ["custom-node", "model", "python-package", "other"] },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" },
+        "source": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "required": { "type": "boolean" },
+        "approved": {
+          "description": "Set only after the studio has reviewed this source. Unapproved custom-node dependencies fail validation.",
+          "type": "boolean"
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "role"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relativePath" },
+        "role": {
+          "enum": [
+            "readme",
+            "license",
+            "changelog",
+            "motion-definition",
+            "workflow",
+            "workflow-api",
+            "preview-thumbnail",
+            "preview-poster",
+            "preview-video",
+            "asset",
+            "test",
+            "test-evidence",
+            "other"
+          ]
+        },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

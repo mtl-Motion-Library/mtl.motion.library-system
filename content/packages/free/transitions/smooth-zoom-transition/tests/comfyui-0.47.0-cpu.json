@@ -1,0 +1,31 @@
+{
+  "package": "mtl.smooth-zoom-transition",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-02",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "68d85f2bf3c4ee175faf49cae7adf169b4985ec634f8455122c6eb37b789cf84",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg",
+    "image_b": "mtl_test_b.jpg"
+  },
+  "duration_ms": 12038,
+  "outputs": [
+    {
+      "node_id": "54",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "smooth-zoom-transition_00001_.webp",
+      "bytes": 11389930,
+      "sha256": "e9debba7fe7937fc14748294335e994b8d2e0e3c3fff4c942ebc4233585259e3"
+    }
+  ]
+}

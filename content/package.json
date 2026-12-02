@@ -1,0 +1,19 @@
+{
+  "name": "@mtl-motion/content",
+  "private": true,
+  "type": "module",
+  "description": "Studio motion packages (free only in this public repo) and the scripts that build them.",
+  "scripts": {
+    "generate:smooth-zoom": "node generators/smooth-zoom-transition.ts",
+    "smoke:comfyui": "node scripts/comfyui-smoke-test.ts",
+    "test": "node --test \"generators/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@mtl-motion/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "~5.9.3"
+  }
+}
