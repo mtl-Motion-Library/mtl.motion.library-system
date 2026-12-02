@@ -1,0 +1,25 @@
+{
+  "name": "@mtl-motion/comfyui-connector",
+  "version": "0.1.0",
+  "description": "Detects ComfyUI installs, talks to a running ComfyUI, and applies MPF packages without overwriting user files.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "bin": { "cml": "./dist/cli.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mtl-motion/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

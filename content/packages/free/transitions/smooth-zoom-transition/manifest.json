@@ -189,8 +189,8 @@
     {
       "path": "comfyui/workflow.json",
       "role": "workflow",
-      "sha256": "ab2be0f7989fa4c050e609d75fb47801f84b042e48e58dab675df8c193d83514",
-      "size": 94366
+      "sha256": "24316da3a9f558146be67bdfb3b88f1bdc42a88399a37b342a7db2476d92974a",
+      "size": 94378
     },
     {
       "path": "comfyui/workflow_api.json",

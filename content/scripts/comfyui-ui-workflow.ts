@@ -97,14 +97,16 @@ if (command === "export") {
       for (const id of titled("Fit ")) { byId(id).pos = [W + 40, y]; y += 380; }
       const crops = titled("Frame").filter((id) => api[id]!.class_type === "ImageCropV2");
       const scales = titled("Frame").filter((id) => api[id]!.class_type === "ImageScale");
-      const cols = 6;
+      // crop and scale side by side: crop nodes grow to show a preview after a run
+      const cols = 3;
+      const pairW = 2 * W + 60;
       crops.forEach((id, i) => {
-        const x = 2 * (W + 40) + (i % cols) * (W + 20);
-        const row = Math.floor(i / cols);
-        byId(id).pos = [x, row * 560];
-        byId(scales[i]!).pos = [x, row * 560 + 250];
+        const x = 2 * (W + 40) + (i % cols) * pairW;
+        const y = Math.floor(i / cols) * 760;
+        byId(id).pos = [x, y];
+        byId(scales[i]!).pos = [x + W + 20, y];
       });
-      const right = 2 * (W + 40) + cols * (W + 20) + 60;
+      const right = 2 * (W + 40) + cols * pairW + 60;
       titled("Batch").forEach((id, i) => { byId(id).pos = [right, i * 200]; });
       for (const id of titled("Save")) byId(id).pos = [right + W + 60, 0];
       const md = (window as any).LiteGraph.createNode("MarkdownNote");

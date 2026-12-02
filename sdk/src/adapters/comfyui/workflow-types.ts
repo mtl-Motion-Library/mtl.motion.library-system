@@ -19,7 +19,8 @@ export interface UiNode {
   id: number | string;
   type: string;
   mode?: number;
-  inputs?: { name: string; type?: string; link: number | null }[];
+  /** Inputs with `widget` are editor widgets; their order matches `widgets_values`. */
+  inputs?: { name: string; type?: string; link: number | null; widget?: { name: string } }[];
   outputs?: { name: string; type?: string; links: number[] | null }[];
   widgets_values?: unknown;
 }

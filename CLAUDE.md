@@ -15,7 +15,10 @@ SDK, studio content, and (later) the Windows desktop app. Read first:
   `core/` must not depend on Tauri, React or ComfyUI.
 - `content/`: studio packages (`packages/free/...`), generators and dev scripts.
   **This repository is public. Never add premium packages or paid assets here.**
+- `app/packages/comfyui-connector`: talks to ComfyUI and applies packages. Must not depend on React.
+  Never overwrite user files, never install nodes or restart ComfyUI without explicit consent.
 - `docs/`: product, decisions, standards, Claude instructions.
+- Website/accounts/storefront: private repo `mtl-Motion-Library/motion-website`, never here.
 
 ## Before making changes
 - Inspect the existing code and the relevant docs.

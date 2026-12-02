@@ -3,7 +3,7 @@
 Order follows the brief's priority: MPF + SDK → ComfyUI Apply → Library/Preview → Distribution → Account/Premium → release.
 Each milestone ends with working code, tests run, docs updated, no secrets, and no compatibility claims without evidence.
 
-## M1: MPF 1.0 + SDK + first package ✅ (this change)
+## M1: MPF 1.0 + SDK + first package ✅
 - MPF 1.0 JSON Schema, TypeScript types, spec (`docs/standards/MPF-1.0.md`).
 - Core: easing, keyframes, timeline, motion definition sampling.
 - Validator + `mpf` CLI (`validate`, `validate-all`, `checksum`).
@@ -12,14 +12,14 @@ Each milestone ends with working code, tests run, docs updated, no secrets, and 
 - Proven on ComfyUI 0.47.0 (Linux, CPU): API run, editor round-trip, editor run.
 - CI: build, typecheck, tests, content validation on Ubuntu and Windows.
 
-## M2: ComfyUI connector + Apply (no UI yet)
-Goal: the Apply flow (brief §6.2) works from a command line on Windows.
-- `app/packages/comfyui-connector`: detect ComfyUI Desktop, Portable and manual installs; connection test against a
-  user-supplied URL (no network scanning); read `/system_stats`, `/object_info`.
-- Report missing nodes and dependencies before Apply (reuse `checkAgainstObjectInfo`).
-- Transfer: upload user images, set bindings, then either (a) write the workflow into the user's workflows folder
-  without overwriting, or (b) open it through the frontend. **Spike needed** to pick a tested mechanism for each install type.
-- First Windows test runs: Desktop and Portable. Add evidence files.
+## M2: ComfyUI connector + Apply (no UI yet) ✅ on Linux, ⏳ Windows
+- `app/packages/comfyui-connector` + `cml` CLI: connection test (user-supplied address only), install detection
+  (Portable, manual, Desktop data folder), preflight (version, missing nodes, dependencies), Apply via the
+  user-data API without overwriting (ADR 0004), image upload + binding, receipts, safe remove.
+- 24 unit tests against a fake server built from real 0.47.0 responses, plus a live test (`COMFYUI_URL`).
+- End to end on ComfyUI 0.47.0 (Linux, CPU): apply → open from Workflows sidebar → run → remove.
+- **Still to do:** run the same on Windows with ComfyUI Desktop and Portable, and record evidence. Desktop folder
+  detection is based on documentation only.
 
 ## M3: Desktop shell, Library, Detail, Preview
 - Tauri 2 + React + TypeScript + Tailwind under `app/apps/desktop`.
@@ -30,8 +30,10 @@ Goal: the Apply flow (brief §6.2) works from a command line on Windows.
 - `catalog-1.0.schema.json`, catalog generator, GitHub Releases for free packages.
 - Package manager: download, checksum verify, install, update, uninstall, rollback (SQLite state).
 
-## M5: Account + Premium
-- Private repos for premium content and the website (see ADR 0001).
+## M5: Account + Premium (started early, on request)
+- Private repo `mtl-Motion-Library/motion-website` created: Next.js site, Supabase schema + RLS (25 DB checks),
+  verified payment webhook → entitlements (8 tests), desktop entitlements API. Not yet connected to live services.
+- Still needed: Supabase project, Google OAuth client, payment provider decision and account, private premium content repo.
 - Supabase auth (Google OIDC, minimum scopes), entitlements, payment webhook verification, signed download URLs.
 
 ## M6: QA + release
@@ -42,4 +44,5 @@ Goal: the Apply flow (brief §6.2) works from a command line on Windows.
 2. **Publisher id.** Packages use `mtl` / "MTL Motion Library". Confirm the public brand name.
 3. **Default output.** 1080×1920 vertical at 24 fps (Reels/TikTok). Should packages also ship 1000×1350 feed variants?
 4. **Output format.** Animated WebP now. MP4 needs ComfyUI's `SaveVideo` node; worth a follow-up spike.
-5. **Default sample images.** Should packages ship sample inputs so a workflow runs immediately after Apply?
+5. **Payment provider.** Lemon Squeezy is proposed (merchant of record). See motion-website `docs/payment-webhooks.md`.
+6. **Default sample images.** Should packages ship sample inputs so a workflow runs immediately after Apply?

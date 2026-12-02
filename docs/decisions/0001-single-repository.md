@@ -15,9 +15,9 @@ with the same internal boundaries:
 | `motion-docs` | `docs/` | started |
 | `motion-sdk` | `sdk/` | started |
 | `motion-content` (free part) | `content/` | started, free packages only |
-| `creative-motion-app` | `app/` | not started |
+| `creative-motion-app` | `app/` | started: `app/packages/comfyui-connector` |
 | `comfyui-motion-nodes` | — | not needed (no custom nodes) |
-| `motion-website` | — | not started; must be private |
+| `motion-website` | separate **private** repo `mtl-Motion-Library/motion-website` | started 2026-12-02 |
 
 ## Why
 - One PR can change the schema, the validator and the reference package together while MPF is still settling.
