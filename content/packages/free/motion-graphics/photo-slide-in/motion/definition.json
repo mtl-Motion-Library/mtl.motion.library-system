@@ -1,0 +1,37 @@
+{
+  "definition_version": "1.1",
+  "duration_seconds": 1.5,
+  "fps": 24,
+  "background": "#141414",
+  "layers": [
+    {
+      "input": "image_a",
+      "start": 0,
+      "end": 1.5,
+      "tracks": {
+        "position_y": [
+          {
+            "time": 0,
+            "value": -1
+          },
+          {
+            "time": 0.5,
+            "value": 0,
+            "easing": "easeOutCubic"
+          }
+        ],
+        "scale": [
+          {
+            "time": 0.5,
+            "value": 0.78
+          },
+          {
+            "time": 1.5,
+            "value": 0.81,
+            "easing": "easeInOutSine"
+          }
+        ]
+      }
+    }
+  ]
+}
