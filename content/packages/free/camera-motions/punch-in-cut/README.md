@@ -41,7 +41,7 @@ Evidence: `tests/comfyui-0.47.0-cpu.json`.
 
 - **Not yet tested on Windows, ComfyUI Desktop or ComfyUI Portable.** Only a Linux CPU run so far.
 - On a still image the punch-in reads as a crop change. It works best when the input is a frame grab of a talking-head shot and you cut back to live footage after it.
-- Build-time parameters are baked in. Changing them means rebuilding with `content/generators/zoom-package.ts`.
+- Build-time parameters are baked in. Changing them means rebuilding with `content/generators/package-workflow.ts`.
 - The default image name (`mtl_test_a.png`) will not exist on a fresh ComfyUI; choose your own image.
 - Output is an animated WebP, not MP4. Convert with ffmpeg or add a video save node.
 - Centre zoom only. The crop cannot follow a subject that is off-centre.

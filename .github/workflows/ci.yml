@@ -38,5 +38,5 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           pnpm --filter @mtl-motion/content generate:smooth-zoom
-          pnpm --filter @mtl-motion/content generate:zoom packages/free/camera-motions/punch-in-cut packages/free/camera-motions/slow-push-in packages/free/camera-motions/zoom-out-reveal packages/free/effects/beat-bump
+          pnpm --filter @mtl-motion/content generate:packages $(cd content && ls -d packages/free/*/* | grep -v smooth-zoom-transition)
           git diff --exit-code -- content/packages
