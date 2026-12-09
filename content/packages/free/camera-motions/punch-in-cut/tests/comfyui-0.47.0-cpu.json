@@ -1,0 +1,30 @@
+{
+  "package": "mtl.punch-in-cut",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-09",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "e6ee6e2b68252bc159c2aa1e5fb1ecdd22457c1497f0aa83c6dccc1b0bdff0bf",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg"
+  },
+  "duration_ms": 2272,
+  "outputs": [
+    {
+      "node_id": "52",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "punch-in-cut_00001_.webp",
+      "bytes": 1059718,
+      "sha256": "ee7f7152e45c31a0068eb1b63b46904de70a2703cdd711a48463ada3a9eeb28b"
+    }
+  ]
+}
