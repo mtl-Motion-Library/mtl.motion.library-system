@@ -1,0 +1,30 @@
+{
+  "package": "mtl.zoom-out-reveal",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-09",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "b302b7c53350a31ffeaaddc4d7f1171c1f66c9db1da1e24637dca82a3703651a",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg"
+  },
+  "duration_ms": 18350,
+  "outputs": [
+    {
+      "node_id": "76",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "zoom-out-reveal_00001_.webp",
+      "bytes": 16732954,
+      "sha256": "32d5444aa19eab5ce3548e1e6865f7e8bcbb8a4acae5ea0fd00ea4544f188a96"
+    }
+  ]
+}
