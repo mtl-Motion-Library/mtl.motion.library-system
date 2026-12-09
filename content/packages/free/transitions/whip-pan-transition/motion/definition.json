@@ -1,0 +1,43 @@
+{
+  "definition_version": "1.1",
+  "duration_seconds": 0.5,
+  "fps": 24,
+  "layers": [
+    {
+      "input": "image_a",
+      "start": 0,
+      "end": 0.5,
+      "tracks": {
+        "position_x": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 0.5,
+            "value": -1,
+            "easing": "easeInOutCubic"
+          }
+        ]
+      }
+    },
+    {
+      "input": "image_b",
+      "start": 0,
+      "end": 0.5,
+      "tracks": {
+        "position_x": [
+          {
+            "time": 0,
+            "value": 1
+          },
+          {
+            "time": 0.5,
+            "value": 0,
+            "easing": "easeInOutCubic"
+          }
+        ]
+      }
+    }
+  ]
+}

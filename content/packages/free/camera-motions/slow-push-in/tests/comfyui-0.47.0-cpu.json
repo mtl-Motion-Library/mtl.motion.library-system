@@ -1,0 +1,30 @@
+{
+  "package": "mtl.slow-push-in",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-09",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "e2b715a125214246cf58aacf3e11dfa5adc7bda13177bd27c0074edb56008d41",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg"
+  },
+  "duration_ms": 55184,
+  "outputs": [
+    {
+      "node_id": "197",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "slow-push-in_00001_.webp",
+      "bytes": 44352160,
+      "sha256": "1a522a9765ad8603b1973323340b2979a8ee69fa02b2a48f726d49ffb1c3ff77"
+    }
+  ]
+}

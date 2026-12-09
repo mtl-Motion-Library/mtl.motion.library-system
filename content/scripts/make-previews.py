@@ -3,7 +3,7 @@
 Usage: python -I scripts/make-previews.py <rendered.webp> <package-dir> [--hold 12] [--size 540x960]
 Needs Pillow and an ffmpeg binary on PATH. Dev tooling only; never shipped inside a package.
 """
-import argparse, pathlib, shutil, subprocess, tempfile
+import argparse, pathlib, shutil, struct, subprocess, tempfile
 from PIL import Image, ImageSequence
 
 ap = argparse.ArgumentParser()
@@ -15,6 +15,26 @@ ap.add_argument("--fps", type=int, default=24)
 a = ap.parse_args()
 
 frames = [f.convert("RGB").copy() for f in ImageSequence.Iterator(Image.open(a.render))]
+
+
+def anmf_durations(path):
+    """Per-frame durations (ms) from the WebP ANMF chunks. Pillow does not expose them reliably."""
+    data, i, out = pathlib.Path(path).read_bytes(), 12, []
+    while i + 8 <= len(data):
+        tag, size = data[i:i + 4], struct.unpack("<I", data[i + 4:i + 8])[0]
+        if tag == b"ANMF":
+            out.append(int.from_bytes(data[i + 20:i + 23], "little"))
+        i += 8 + size + (size & 1)
+    return out
+
+
+# Encoders merge identical consecutive frames into one frame with a longer duration
+# (a held zoom, a hard cut). Expand them back so the preview keeps the real timing.
+durations = anmf_durations(a.render)
+if len(durations) == len(frames):
+    frame_ms = 1000 / a.fps
+    frames = [f for f, d in zip(frames, durations) for _ in range(max(1, round(d / frame_ms)))]
+print("frames after expanding held frames:", len(frames))
 out = pathlib.Path(a.package) / "preview"
 out.mkdir(parents=True, exist_ok=True)
 w, h = (int(v) for v in a.size.split("x"))

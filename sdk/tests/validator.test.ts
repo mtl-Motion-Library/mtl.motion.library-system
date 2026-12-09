@@ -179,6 +179,18 @@ describe("motion definition checks", () => {
     const { codes } = await validateVariant((dir) => editJson(path.join(dir, "motion/definition.json"), (d) => (d.layers[0].input = "image_c")));
     expect(codes).toContain("motion.definition-input");
   });
+  it("requires format 1.1.0 and SDK 0.2.0 for 1.1 definitions", async () => {
+    const to11 = (dir: string) => editJson(path.join(dir, "motion/definition.json"), (d) => (d.definition_version = "1.1"));
+    const old = await validateVariant((dir) => to11(dir));
+    expect(old.report.issues.filter((i) => i.code === "motion.definition-version")).toHaveLength(2);
+    const ok = await validateVariant(async (dir, m) => {
+      await to11(dir);
+      m.format_version = "1.1.0";
+      m.sdk.minimum_version = "0.2.0";
+    });
+    expect(ok.codes).not.toContain("motion.definition-version");
+    expect(ok.report.valid).toBe(true);
+  });
 });
 
 describe("parameter semantics", () => {

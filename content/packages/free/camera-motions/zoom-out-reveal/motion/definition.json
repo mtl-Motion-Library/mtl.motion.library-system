@@ -1,0 +1,25 @@
+{
+  "definition_version": "1.0",
+  "duration_seconds": 1.5,
+  "fps": 24,
+  "layers": [
+    {
+      "input": "image_a",
+      "start": 0,
+      "end": 1.5,
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": 1.8
+          },
+          {
+            "time": 1.5,
+            "value": 1,
+            "easing": "easeOutCubic"
+          }
+        ]
+      }
+    }
+  ]
+}

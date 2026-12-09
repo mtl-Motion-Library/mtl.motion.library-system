@@ -1,0 +1,15 @@
+{
+  "pack_format": "1.0",
+  "id": "mtl.pack.short-form-energy",
+  "name": "Short-Form Energy",
+  "version": "0.2.0",
+  "visibility": "free",
+  "description": "Fast motions for Reels, TikTok and Shorts: a punch-in jump cut, a zoom transition, a whip pan, a beat-synced bump and an impact shake.",
+  "packages": [
+    { "id": "mtl.punch-in-cut", "version": "0.1.0" },
+    { "id": "mtl.smooth-zoom-transition", "version": "0.1.0" },
+    { "id": "mtl.beat-bump", "version": "0.1.0" },
+    { "id": "mtl.whip-pan-transition", "version": "0.1.0" },
+    { "id": "mtl.camera-shake", "version": "0.1.0" }
+  ]
+}

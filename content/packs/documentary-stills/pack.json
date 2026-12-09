@@ -1,0 +1,15 @@
+{
+  "pack_format": "1.0",
+  "id": "mtl.pack.documentary-stills",
+  "name": "Documentary Stills",
+  "version": "0.2.0",
+  "visibility": "free",
+  "description": "Slow camera moves and graphics that bring still photos to life in video essays and documentaries: two Ken Burns moves, a zoom-out reveal, a photo slide-in and a dip to black for chapter breaks.",
+  "packages": [
+    { "id": "mtl.slow-push-in", "version": "0.1.0" },
+    { "id": "mtl.zoom-out-reveal", "version": "0.1.0" },
+    { "id": "mtl.ken-burns-drift", "version": "0.1.0" },
+    { "id": "mtl.photo-slide-in", "version": "0.1.0" },
+    { "id": "mtl.dip-to-black-transition", "version": "0.1.0" }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "format": "mpf",
+  "format_version": "1.1.0",
+  "id": "mtl.dip-to-black-transition",
+  "name": "Dip to Black",
+  "version": "0.1.0",
+  "publisher": {
+    "id": "mtl",
+    "name": "MTL Motion Library"
+  },
+  "category": "transition",
+  "description": "Clip A fades down to black, then clip B fades up from black. One second, for chapter breaks and the passage of time.",
+  "tags": [
+    "dip-to-black",
+    "fade",
+    "transition",
+    "chapter",
+    "vertical"
+  ],
+  "visibility": "free",
+  "motion": {
+    "definition": "motion/definition.json",
+    "duration_seconds": 1,
+    "fps": 24,
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "inputs": [
+      {
+        "id": "image_a",
+        "type": "image",
+        "required": true,
+        "description": "Outgoing shot. Any aspect ratio; it is centre-cropped to the output size.",
+        "bindings": [
+          {
+            "host": "comfyui",
+            "node_id": "1",
+            "input": "image"
+          }
+        ]
+      },
+      {
+        "id": "image_b",
+        "type": "image",
+        "required": true,
+        "description": "Incoming shot. Any aspect ratio; it is centre-cropped to the output size.",
+        "bindings": [
+          {
+            "host": "comfyui",
+            "node_id": "3",
+            "input": "image"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "id": "frames",
+        "type": "image-sequence",
+        "format": "webp-animated",
+        "description": "24 frames at 1080x1920, saved as an animated WebP in ComfyUI's output folder under mtl/."
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "id": "dip_colour",
+      "name": "Dip colour",
+      "type": "enum",
+      "scope": "build",
+      "default": "black",
+      "options": [
+        {
+          "value": "black",
+          "label": "Black"
+        }
+      ]
+    },
+    {
+      "id": "webp_quality",
+      "name": "WebP quality",
+      "type": "integer",
+      "scope": "host",
+      "default": 90,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "bindings": [
+        {
+          "host": "comfyui",
+          "node_id": "38",
+          "input": "quality"
+        }
+      ]
+    }
+  ],
+  "hosts": [
+    {
+      "adapter": "comfyui",
+      "support_type": "workflow-only",
+      "workflow": "comfyui/workflow.json",
+      "workflow_api": "comfyui/workflow_api.json",
+      "required_nodes": [
+        {
+          "class_type": "LoadImage",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageScale",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageCropV2",
+          "source": "core"
+        },
+        {
+          "class_type": "EmptyImage",
+          "source": "core"
+        },
+        {
+          "class_type": "SolidMask",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageCompositeMasked",
+          "source": "core"
+        },
+        {
+          "class_type": "BatchImagesNode",
+          "source": "core"
+        },
+        {
+          "class_type": "SaveAnimatedWEBP",
+          "source": "core"
+        }
+      ],
+      "compatibility": {
+        "min_version": "0.47.0",
+        "tested": [
+          {
+            "host_version": "0.47.0",
+            "date": "2026-12-09",
+            "os": "linux",
+            "device": "cpu",
+            "evidence": "tests/comfyui-0.47.0-cpu.json"
+          }
+        ]
+      }
+    }
+  ],
+  "preview": {
+    "thumbnail": "preview/thumbnail.webp",
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  },
+  "dependencies": [],
+  "license": {
+    "type": "proprietary",
+    "file": "LICENSE.txt"
+  },
+  "sdk": {
+    "minimum_version": "0.2.0"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "sha256": "bafb32a90495dd8fe3db7273e1f49c2669eb500228467830427f9c05dc23fa97",
+      "size": 2220
+    },
+    {
+      "path": "CHANGELOG.md",
+      "role": "changelog",
+      "sha256": "66e12c5beaa7bbc946113e91f029e5af61f37319c3d1f15d65c6d5b3e99b6448",
+      "size": 140
+    },
+    {
+      "path": "LICENSE.txt",
+      "role": "license",
+      "sha256": "d23fb17fb752bbc1570e441df6af5149dee7b37621537e34a1d18bd2214c6dc6",
+      "size": 508
+    },
+    {
+      "path": "motion/definition.json",
+      "role": "motion-definition",
+      "sha256": "0e2e956cf685d01b712cde918a63e9b4fe110ff4225d0b9680e2596ffb49f099",
+      "size": 748
+    },
+    {
+      "path": "comfyui/workflow.json",
+      "role": "workflow",
+      "sha256": "4792c40ef69e6115482d11419abb0c05e74c571e7f8d0bf10990194bca47f289",
+      "size": 73137
+    },
+    {
+      "path": "comfyui/workflow_api.json",
+      "role": "workflow-api",
+      "sha256": "c2b4f39014751ca070436cb3a35494ef7c5ab111df22397298dcd675af05fda9",
+      "size": 12245
+    },
+    {
+      "path": "preview/thumbnail.webp",
+      "role": "preview-thumbnail",
+      "sha256": "cc7f2af82ada41422fc29810aa8ab5818a229e1b3c147d4071b95728b4ea0b88",
+      "size": 6220
+    },
+    {
+      "path": "preview/poster.webp",
+      "role": "preview-poster",
+      "sha256": "08fabbb15e54a20343b16c1e2958debe2862581c66bbc65f990197730fb429dd",
+      "size": 350916
+    },
+    {
+      "path": "preview/preview.mp4",
+      "role": "preview-video",
+      "sha256": "1782401aa86b7ca3c2b135cffea74308af8b9ffbc8d731bcfad710328e2f1874",
+      "size": 170370
+    },
+    {
+      "path": "tests/comfyui-0.47.0-cpu.json",
+      "role": "test-evidence",
+      "sha256": "ce311579c0297def7a135019cf0fb9e10e68aad0514124bc4a7cb0f2e35bcbd8",
+      "size": 759
+    }
+  ]
+}

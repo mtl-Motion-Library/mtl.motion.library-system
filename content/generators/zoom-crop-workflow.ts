@@ -36,6 +36,9 @@ export function centredCrop(width: number, height: number, scale: number): CropR
 }
 
 export function buildZoomWorkflow(def: MotionDefinition, opts: ZoomWorkflowOptions): ApiWorkflow {
+  if (def.definition_version !== "1.0") {
+    throw new Error(`the zoom generator only builds 1.0 definitions; use compositor-workflow.ts for ${def.definition_version}`);
+  }
   const wf: ApiWorkflow = {};
   let next = 1;
   const add = (class_type: string, inputs: Record<string, unknown>, title: string): string => {
@@ -72,7 +75,19 @@ export function buildZoomWorkflow(def: MotionDefinition, opts: ZoomWorkflowOptio
     );
   });
 
-  // BatchImagesNode accepts at most 50 images; chain batches for longer motions
+  appendBatchAndSave(add, frames, def.fps, opts);
+  return wf;
+}
+
+export type AddNode = (class_type: string, inputs: Record<string, unknown>, title: string) => string;
+
+/** Collects frame images with chained BatchImagesNode (max 50 inputs each) and saves an animated WebP. */
+export function appendBatchAndSave(
+  add: AddNode,
+  frames: string[],
+  fps: number,
+  opts: { filenamePrefix: string; webpQuality: number },
+): string {
   let batched: string | undefined;
   let start = 0;
   while (start < frames.length) {
@@ -84,11 +99,9 @@ export function buildZoomWorkflow(def: MotionDefinition, opts: ZoomWorkflowOptio
     batched = add("BatchImagesNode", inputs, `Batch frames ${start + 1}-${start + chunk.length}`);
     start += chunk.length;
   }
-
-  add(
+  return add(
     "SaveAnimatedWEBP",
-    { images: [batched!, 0], filename_prefix: opts.filenamePrefix, fps: def.fps, lossless: false, quality: opts.webpQuality, method: "default" },
+    { images: [batched!, 0], filename_prefix: opts.filenamePrefix, fps, lossless: false, quality: opts.webpQuality, method: "default" },
     "Save animated WebP",
   );
-  return wf;
 }

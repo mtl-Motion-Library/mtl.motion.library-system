@@ -1,0 +1,30 @@
+{
+  "package": "mtl.ken-burns-drift",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-09",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "7da64dfde5b090eb1b9c3b8288dcc67ed682c7e8e48651b58aeb9989fab3ac63",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg"
+  },
+  "duration_ms": 53488,
+  "outputs": [
+    {
+      "node_id": "177",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "ken-burns-drift_00001_.webp",
+      "bytes": 41941998,
+      "sha256": "7e772dc2d250cb97aef787d7bef9c2db66ec52aceba5c2d18abdd2e6012fd58f"
+    }
+  ]
+}

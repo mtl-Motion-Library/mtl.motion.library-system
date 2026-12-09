@@ -21,6 +21,21 @@ Each milestone ends with working code, tests run, docs updated, no secrets, and 
 - **Still to do:** run the same on Windows with ComfyUI Desktop and Portable, and record evidence. Desktop folder
   detection is based on documentation only.
 
+## Content: style research + first catalogue (2026-12-09)
+- Style research: `docs/research/MOTION-STYLES.md` (16 styles; 5 buildable with MPF 1.0 scale-only motion).
+- New free packages, all run on ComfyUI 0.47.0 (Linux, CPU) via API and from the editor:
+  `mtl.punch-in-cut`, `mtl.slow-push-in`, `mtl.zoom-out-reveal`, `mtl.beat-bump`.
+- Generic generator `content/generators/package-workflow.ts` (centre zoom for 1.0, compositor for 1.1).
+- Packs by reference: `content/packs/<slug>/pack.json`, checked by `pnpm validate:packs` (ADR 0005).
+- `make-previews.py` now expands frames the WebP encoder merged (held frames), so previews keep real timing.
+
+## MPF 1.1 (approved 2026-12-09)
+- `position_x`, `position_y`, `rotation`, `opacity` tracks, layer stacking and `background` (spec `docs/standards/MPF-1.1.md`, ADR 0006). SDK 0.2.0.
+- Core-node compositor generator with motion blur (`content/generators/compositor-workflow.ts`).
+- New free packages on ComfyUI 0.47.0 (Linux, CPU), API and editor runs: `mtl.whip-pan-transition`,
+  `mtl.crossfade-transition`, `mtl.dip-to-black-transition`, `mtl.camera-shake`, `mtl.ken-burns-drift`,
+  `mtl.photo-slide-in`. New pack `mtl.pack.transitions-essentials`.
+
 ## M3: Desktop shell, Library, Detail, Preview
 - Tauri 2 + React + TypeScript + Tailwind under `app/apps/desktop`.
 - Local catalog read, search, categories, detail page with MP4 preview, Apply button wired to M2.
@@ -46,3 +61,6 @@ Each milestone ends with working code, tests run, docs updated, no secrets, and 
 4. **Output format.** Animated WebP now. MP4 needs ComfyUI's `SaveVideo` node; worth a follow-up spike.
 5. **Payment provider.** Lemon Squeezy is proposed (merchant of record). See motion-website `docs/payment-webhooks.md`.
 6. **Default sample images.** Should packages ship sample inputs so a workflow runs immediately after Apply?
+7. **Rotation custom node.** MPF 1.1 can describe rotation, but ComfyUI core cannot render it. Spins need a
+   vetted custom node (needs approval).
+8. **Private premium content repo.** Paid motions and paid packs need a private repository (ADR 0005).

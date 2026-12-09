@@ -250,6 +250,14 @@ export async function validatePackage(packageDir: string): Promise<ValidationRep
         for (const layer of def.layers) {
           if (!inputIds.has(layer.input)) error("motion.definition-input", `layer uses undeclared input "${layer.input}"`, m.motion.definition);
         }
+        if (def.definition_version !== "1.0") {
+          if (compareVersions(m.format_version, "1.1.0") < 0) {
+            error("motion.definition-version", `definition_version ${def.definition_version} needs format_version 1.1.0 or later`, m.motion.definition);
+          }
+          if (compareVersions(m.sdk.minimum_version, "0.2.0") < 0) {
+            error("motion.definition-version", `definition_version ${def.definition_version} needs sdk.minimum_version 0.2.0 or later`, m.motion.definition);
+          }
+        }
         sampleFrames(def);
       } catch (e) {
         error("motion.definition-invalid", (e as Error).message, m.motion.definition);

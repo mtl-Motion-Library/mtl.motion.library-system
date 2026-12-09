@@ -1,0 +1,30 @@
+{
+  "package": "mtl.beat-bump",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-09",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "fb211cad31d4a261fbe9e1b92361426a925e3cc79e3ddaa69706ded0fe6f03f7",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg"
+  },
+  "duration_ms": 9551,
+  "outputs": [
+    {
+      "node_id": "52",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "beat-bump_00001_.webp",
+      "bytes": 9325216,
+      "sha256": "eea9167dddd75e194fa583e7948f45e7fd05208d3dec818d930f52d4f89251d8"
+    }
+  ]
+}

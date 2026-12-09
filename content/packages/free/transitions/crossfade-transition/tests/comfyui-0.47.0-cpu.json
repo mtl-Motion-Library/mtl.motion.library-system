@@ -1,0 +1,31 @@
+{
+  "package": "mtl.crossfade-transition",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-09",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "832e44776da12b796580db074055b2f6dec5a18aab23eeb5dd08199e142ef286",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg",
+    "image_b": "mtl_test_b.jpg"
+  },
+  "duration_ms": 8048,
+  "outputs": [
+    {
+      "node_id": "44",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "crossfade-transition_00003_.webp",
+      "bytes": 7507468,
+      "sha256": "84cc294d77f2bbc48d4d94867446aa597fe0c52abe2e22d9c4b71ca5041f27ba"
+    }
+  ]
+}

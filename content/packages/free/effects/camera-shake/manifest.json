@@ -1,0 +1,227 @@
+{
+  "format": "mpf",
+  "format_version": "1.1.0",
+  "id": "mtl.camera-shake",
+  "name": "Camera Shake",
+  "version": "0.1.0",
+  "publisher": {
+    "id": "mtl",
+    "name": "MTL Motion Library"
+  },
+  "category": "effect",
+  "description": "A short impact shake that hits hard and dies away over 0.75 seconds. The image is pushed in 1.08x so the edges never show.",
+  "tags": [
+    "shake",
+    "impact",
+    "handheld",
+    "hype",
+    "vertical"
+  ],
+  "visibility": "free",
+  "motion": {
+    "definition": "motion/definition.json",
+    "duration_seconds": 0.75,
+    "fps": 24,
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "inputs": [
+      {
+        "id": "image_a",
+        "type": "image",
+        "required": true,
+        "description": "The shot to animate. Any aspect ratio; it is centre-cropped to the output size.",
+        "bindings": [
+          {
+            "host": "comfyui",
+            "node_id": "1",
+            "input": "image"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "id": "frames",
+        "type": "image-sequence",
+        "format": "webp-animated",
+        "description": "18 frames at 1080x1920, saved as an animated WebP in ComfyUI's output folder under mtl/."
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "id": "intensity",
+      "name": "Intensity",
+      "description": "Largest offset, as a share of the frame width.",
+      "type": "number",
+      "scope": "build",
+      "default": 0.022,
+      "min": 0.005,
+      "max": 0.035,
+      "step": 0.001
+    },
+    {
+      "id": "motion_blur_samples",
+      "name": "Motion blur samples",
+      "description": "Instants averaged per frame while the image moves. More samples give a smoother smear and a bigger workflow.",
+      "type": "integer",
+      "scope": "build",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "id": "shutter_angle",
+      "name": "Shutter angle",
+      "description": "How much of each frame's movement is smeared. 180° matches a film camera.",
+      "type": "number",
+      "scope": "build",
+      "default": 180,
+      "min": 0,
+      "max": 360,
+      "step": 15,
+      "unit": "deg"
+    },
+    {
+      "id": "webp_quality",
+      "name": "WebP quality",
+      "type": "integer",
+      "scope": "host",
+      "default": 90,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "bindings": [
+        {
+          "host": "comfyui",
+          "node_id": "82",
+          "input": "quality"
+        }
+      ]
+    }
+  ],
+  "hosts": [
+    {
+      "adapter": "comfyui",
+      "support_type": "workflow-only",
+      "workflow": "comfyui/workflow.json",
+      "workflow_api": "comfyui/workflow_api.json",
+      "required_nodes": [
+        {
+          "class_type": "LoadImage",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageScale",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageCropV2",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageBlend",
+          "source": "core"
+        },
+        {
+          "class_type": "BatchImagesNode",
+          "source": "core"
+        },
+        {
+          "class_type": "SaveAnimatedWEBP",
+          "source": "core"
+        }
+      ],
+      "compatibility": {
+        "min_version": "0.47.0",
+        "tested": [
+          {
+            "host_version": "0.47.0",
+            "date": "2026-12-09",
+            "os": "linux",
+            "device": "cpu",
+            "evidence": "tests/comfyui-0.47.0-cpu.json"
+          }
+        ]
+      }
+    }
+  ],
+  "preview": {
+    "thumbnail": "preview/thumbnail.webp",
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  },
+  "dependencies": [],
+  "license": {
+    "type": "proprietary",
+    "file": "LICENSE.txt"
+  },
+  "sdk": {
+    "minimum_version": "0.2.0"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "sha256": "414352a8d8a440cc0ac336fd7f6132f20ad692d89e31b3d8dd76f592e0f4ba45",
+      "size": 2353
+    },
+    {
+      "path": "CHANGELOG.md",
+      "role": "changelog",
+      "sha256": "b9f932e3aa339b9d773d03180f9015aada4662591b842a0378e84162f699e40f",
+      "size": 143
+    },
+    {
+      "path": "LICENSE.txt",
+      "role": "license",
+      "sha256": "26949798583cca21b64c7993e4d459641b259025371c131e4c3412b42b1ba048",
+      "size": 508
+    },
+    {
+      "path": "motion/definition.json",
+      "role": "motion-definition",
+      "sha256": "f543e981cdf0e6185818e80ee0a05278f9cd7fe8a10881a174971633c764c556",
+      "size": 3095
+    },
+    {
+      "path": "comfyui/workflow.json",
+      "role": "workflow",
+      "sha256": "d4d955d0f076b814c95549d40759b5ad148c9270142f7477c85cc49e8404e1dc",
+      "size": 137250
+    },
+    {
+      "path": "comfyui/workflow_api.json",
+      "role": "workflow-api",
+      "sha256": "5fcd9400afcb1828c3aa2fd387a6ff1d6443d83fd7ed2839092559eb6f8826e0",
+      "size": 24547
+    },
+    {
+      "path": "preview/thumbnail.webp",
+      "role": "preview-thumbnail",
+      "sha256": "e1bd8bbed946cd107c69043b74677695fd8a74a3fb3ffe4f04923b77348f0893",
+      "size": 5876
+    },
+    {
+      "path": "preview/poster.webp",
+      "role": "preview-poster",
+      "sha256": "12776e9e36d6aa4ba3245a42fef1b0f473c705b396fffd467996ab7602bad7d1",
+      "size": 216608
+    },
+    {
+      "path": "preview/preview.mp4",
+      "role": "preview-video",
+      "sha256": "4198f5fd5f5dae5377fa4b53b59f46faa7ff04f0d268810a3d47dbf007237e29",
+      "size": 107514
+    },
+    {
+      "path": "tests/comfyui-0.47.0-cpu.json",
+      "role": "test-evidence",
+      "sha256": "4dd72c4242d97903ba50a452813330e9651f60c88cb4a5432699580ce654eccb",
+      "size": 705
+    }
+  ]
+}

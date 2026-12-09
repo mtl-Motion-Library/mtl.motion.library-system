@@ -1,0 +1,12 @@
+Whip Pan Transition
+Copyright (c) 2026 MTL Motion Library. All rights reserved.
+
+This package is provided free of charge for use in your own personal and
+commercial video projects. You may modify the workflow for your own use.
+
+You may not resell, redistribute, or republish this package or modified
+versions of it as a standalone product or as part of another library.
+
+THE PACKAGE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+[Placeholder licence text: to be reviewed by the product owner before release.]

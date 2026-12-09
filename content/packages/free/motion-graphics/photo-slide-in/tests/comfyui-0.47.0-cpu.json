@@ -1,0 +1,30 @@
+{
+  "package": "mtl.photo-slide-in",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-09",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "f2415de80d04fa964ef68baf370286836405d8f22af0454ec196661f668f9aa0",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg"
+  },
+  "duration_ms": 17174,
+  "outputs": [
+    {
+      "node_id": "387",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "photo-slide-in_00002_.webp",
+      "bytes": 6358764,
+      "sha256": "55c788307d0079c4d0ff5c787180eae2d15ddf21d710bd7b4577cfe080a80b41"
+    }
+  ]
+}
