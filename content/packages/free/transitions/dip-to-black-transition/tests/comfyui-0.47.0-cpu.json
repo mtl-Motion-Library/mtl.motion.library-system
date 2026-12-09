@@ -1,0 +1,31 @@
+{
+  "package": "mtl.dip-to-black-transition",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-09",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "c2b4f39014751ca070436cb3a35494ef7c5ab111df22397298dcd675af05fda9",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg",
+    "image_b": "mtl_test_b.jpg"
+  },
+  "duration_ms": 8046,
+  "outputs": [
+    {
+      "node_id": "38",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "dip-to-black-transition_00003_.webp",
+      "bytes": 7008444,
+      "sha256": "6ee228d6aba086458467ec564628b25b5322019f4be8d1c14bb6a18482661148"
+    }
+  ]
+}
