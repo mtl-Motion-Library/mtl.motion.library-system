@@ -1,0 +1,819 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mtl_test_a.png"
+    },
+    "_meta": {
+      "title": "Input: image_a"
+    }
+  },
+  "2": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "center"
+    },
+    "_meta": {
+      "title": "Fit image_a to 1080x1920"
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mtl_test_b.png"
+    },
+    "_meta": {
+      "title": "Input: image_b"
+    }
+  },
+  "4": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "3",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "center"
+    },
+    "_meta": {
+      "title": "Fit image_b to 1080x1920"
+    }
+  },
+  "5": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 01 image_a crop"
+    }
+  },
+  "6": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "5",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 01 image_a scale"
+    }
+  },
+  "7": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 05 image_b crop"
+    }
+  },
+  "8": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "7",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 05 image_b scale"
+    }
+  },
+  "9": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.01,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 05 image_b opacity"
+    }
+  },
+  "10": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "9",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 05 image_b composite"
+    }
+  },
+  "11": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.03,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 06 image_b opacity"
+    }
+  },
+  "12": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "11",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 06 image_b composite"
+    }
+  },
+  "13": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.07,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 07 image_b opacity"
+    }
+  },
+  "14": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "13",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 07 image_b composite"
+    }
+  },
+  "15": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.12,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 08 image_b opacity"
+    }
+  },
+  "16": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "15",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 08 image_b composite"
+    }
+  },
+  "17": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.18,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 09 image_b opacity"
+    }
+  },
+  "18": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "17",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 09 image_b composite"
+    }
+  },
+  "19": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.25,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 10 image_b opacity"
+    }
+  },
+  "20": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "19",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 10 image_b composite"
+    }
+  },
+  "21": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.33,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 11 image_b opacity"
+    }
+  },
+  "22": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "21",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 11 image_b composite"
+    }
+  },
+  "23": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.41,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 12 image_b opacity"
+    }
+  },
+  "24": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "23",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 12 image_b composite"
+    }
+  },
+  "25": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.5,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 13 image_b opacity"
+    }
+  },
+  "26": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "25",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 13 image_b composite"
+    }
+  },
+  "27": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.59,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 14 image_b opacity"
+    }
+  },
+  "28": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "27",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 14 image_b composite"
+    }
+  },
+  "29": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.67,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 15 image_b opacity"
+    }
+  },
+  "30": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 15 image_b composite"
+    }
+  },
+  "31": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.75,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 16 image_b opacity"
+    }
+  },
+  "32": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "31",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 16 image_b composite"
+    }
+  },
+  "33": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.82,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 17 image_b opacity"
+    }
+  },
+  "34": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "33",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 17 image_b composite"
+    }
+  },
+  "35": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.88,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 18 image_b opacity"
+    }
+  },
+  "36": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "35",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 18 image_b composite"
+    }
+  },
+  "37": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.93,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 19 image_b opacity"
+    }
+  },
+  "38": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "37",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 19 image_b composite"
+    }
+  },
+  "39": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.97,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 20 image_b opacity"
+    }
+  },
+  "40": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "39",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 20 image_b composite"
+    }
+  },
+  "41": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0.99,
+      "width": 1080,
+      "height": 1920
+    },
+    "_meta": {
+      "title": "Frame 21 image_b opacity"
+    }
+  },
+  "42": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "6",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "41",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Frame 21 image_b composite"
+    }
+  },
+  "43": {
+    "class_type": "BatchImagesNode",
+    "inputs": {
+      "images.image0": [
+        "6",
+        0
+      ],
+      "images.image1": [
+        "6",
+        0
+      ],
+      "images.image2": [
+        "6",
+        0
+      ],
+      "images.image3": [
+        "6",
+        0
+      ],
+      "images.image4": [
+        "10",
+        0
+      ],
+      "images.image5": [
+        "12",
+        0
+      ],
+      "images.image6": [
+        "14",
+        0
+      ],
+      "images.image7": [
+        "16",
+        0
+      ],
+      "images.image8": [
+        "18",
+        0
+      ],
+      "images.image9": [
+        "20",
+        0
+      ],
+      "images.image10": [
+        "22",
+        0
+      ],
+      "images.image11": [
+        "24",
+        0
+      ],
+      "images.image12": [
+        "26",
+        0
+      ],
+      "images.image13": [
+        "28",
+        0
+      ],
+      "images.image14": [
+        "30",
+        0
+      ],
+      "images.image15": [
+        "32",
+        0
+      ],
+      "images.image16": [
+        "34",
+        0
+      ],
+      "images.image17": [
+        "36",
+        0
+      ],
+      "images.image18": [
+        "38",
+        0
+      ],
+      "images.image19": [
+        "40",
+        0
+      ],
+      "images.image20": [
+        "42",
+        0
+      ],
+      "images.image21": [
+        "8",
+        0
+      ],
+      "images.image22": [
+        "8",
+        0
+      ],
+      "images.image23": [
+        "8",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Batch frames 1-24"
+    }
+  },
+  "44": {
+    "class_type": "SaveAnimatedWEBP",
+    "inputs": {
+      "images": [
+        "43",
+        0
+      ],
+      "filename_prefix": "mtl/crossfade-transition",
+      "fps": 24,
+      "lossless": false,
+      "quality": 90,
+      "method": "default"
+    },
+    "_meta": {
+      "title": "Save animated WebP"
+    }
+  }
+}
