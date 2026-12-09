@@ -1,0 +1,30 @@
+{
+  "package": "mtl.camera-shake",
+  "version": "0.1.0",
+  "result": "pass",
+  "date": "2026-12-09",
+  "comfyui_version": "0.47.0",
+  "os": "linux",
+  "python_version": "3.13.18",
+  "pytorch_version": "2.15.0+cpu",
+  "devices": [
+    {
+      "name": "cpu",
+      "type": "cpu"
+    }
+  ],
+  "workflow_api_sha256": "5fcd9400afcb1828c3aa2fd387a6ff1d6443d83fd7ed2839092559eb6f8826e0",
+  "inputs": {
+    "image_a": "mtl_test_a.jpg"
+  },
+  "duration_ms": 13180,
+  "outputs": [
+    {
+      "node_id": "82",
+      "class_type": "SaveAnimatedWEBP",
+      "filename": "camera-shake_00001_.webp",
+      "bytes": 7223596,
+      "sha256": "976157a92a274ba97df68b155d8d0295ed3c2e5d6bbbe11bf4e8dff6493b526e"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "definition_version": "1.1",
+  "duration_seconds": 0.75,
+  "fps": 24,
+  "layers": [
+    {
+      "input": "image_a",
+      "start": 0,
+      "end": 0.75,
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": 1.08
+          }
+        ],
+        "position_x": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 0.042,
+            "value": 0.022,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.083,
+            "value": -0.019,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.125,
+            "value": 0.016,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.167,
+            "value": -0.013,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.208,
+            "value": 0.01,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.25,
+            "value": -0.008,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.333,
+            "value": 0.005,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.417,
+            "value": -0.003,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.5,
+            "value": 0.002,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.583,
+            "value": -0.001,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.75,
+            "value": 0,
+            "easing": "easeInOutSine"
+          }
+        ],
+        "position_y": [
+          {
+            "time": 0,
+            "value": 0
+          },
+          {
+            "time": 0.042,
+            "value": -0.012,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.083,
+            "value": 0.015,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.125,
+            "value": -0.01,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.167,
+            "value": 0.009,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.208,
+            "value": -0.007,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.25,
+            "value": 0.005,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.333,
+            "value": -0.004,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.417,
+            "value": 0.002,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.5,
+            "value": -0.001,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.583,
+            "value": 0.001,
+            "easing": "easeInOutSine"
+          },
+          {
+            "time": 0.75,
+            "value": 0,
+            "easing": "easeInOutSine"
+          }
+        ]
+      }
+    }
+  ]
+}
