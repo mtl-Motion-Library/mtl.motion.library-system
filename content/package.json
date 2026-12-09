@@ -6,8 +6,10 @@
   "scripts": {
     "generate:smooth-zoom": "node generators/smooth-zoom-transition.ts",
     "smoke:comfyui": "node scripts/comfyui-smoke-test.ts",
-    "test": "node --test \"generators/**/*.test.ts\"",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "test": "node --test \"generators/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:packs": "node scripts/check-packs.ts",
+    "generate:zoom": "node generators/zoom-package.ts"
   },
   "dependencies": {
     "@mtl-motion/sdk": "workspace:*"

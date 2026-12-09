@@ -12,6 +12,7 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "validate:content": "node sdk/dist/cli.js validate-all content/packages",
-    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm validate:content"
+    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm validate:content && pnpm validate:packs",
+    "validate:packs": "node content/scripts/check-packs.ts"
   }
 }

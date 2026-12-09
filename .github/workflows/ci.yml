@@ -32,8 +32,11 @@ jobs:
         run: pnpm test
       - name: Validate all content packages
         run: pnpm validate:content
+      - name: Validate pack manifests
+        run: pnpm validate:packs
       - name: Generated workflows are up to date
         if: runner.os == 'Linux'
         run: |
           pnpm --filter @mtl-motion/content generate:smooth-zoom
+          pnpm --filter @mtl-motion/content generate:zoom packages/free/camera-motions/punch-in-cut packages/free/camera-motions/slow-push-in packages/free/camera-motions/zoom-out-reveal packages/free/effects/beat-bump
           git diff --exit-code -- content/packages
