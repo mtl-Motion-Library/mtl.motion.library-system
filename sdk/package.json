@@ -1,7 +1,7 @@
 {
   "name": "@mtl-motion/sdk",
-  "version": "0.1.0",
-  "description": "Motion Package Format (MPF) 1.0: types, JSON Schema, validator and package tools.",
+  "version": "0.2.0",
+  "description": "Motion Package Format (MPF) 1.1: types, JSON Schema, validator and package tools.",
   "type": "module",
   "license": "UNLICENSED",
   "main": "./dist/index.js",
