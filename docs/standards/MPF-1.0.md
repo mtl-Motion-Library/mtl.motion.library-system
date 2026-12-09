@@ -1,6 +1,6 @@
 # Motion Package Format (MPF) 1.0
 
-Status: **draft**, implemented by `@mtl-motion/sdk` 0.1.0.
+Status: **draft**, implemented by `@mtl-motion/sdk` 0.1.0. Extended by [MPF 1.1](MPF-1.1.md) (SDK 0.2.0); everything here still holds.
 Authoritative schema: [`sdk/schema/motion-package-1.0.schema.json`](../../sdk/schema/motion-package-1.0.schema.json).
 Reference package: [`smooth-zoom-transition`](../../content/packages/free/transitions/smooth-zoom-transition/manifest.json).
 

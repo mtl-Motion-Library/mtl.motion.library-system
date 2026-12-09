@@ -1,6 +1,6 @@
 # Motion styles used by popular channels
 
-Status: research notes, 2026-12-09. Feeds the package backlog for this library.
+Status: research notes, 2026-12-09 (statuses updated after MPF 1.1). Feeds the package backlog for this library.
 
 ## How this was researched, and how far to trust it
 
@@ -20,14 +20,14 @@ names or store copy.
 | 3 | **Zoom-out reveal** | Travel, vlog and product intros | 1–2 s, 1.6–2.0× → 1.00×, cubic ease-out | ✅ `mtl.zoom-out-reveal` |
 | 4 | **Beat bump** | Beat-synced Reels / TikTok montages | Snap to 1.05–1.10× on the kick, ease out over ~0.4 s, repeat per beat | ✅ `mtl.beat-bump` (120 BPM) |
 | 5 | **Zoom (punch-through) transition** | Retention-edited YouTube, CapCut "cinematic zoom" | Ease-in to ~2× on clip A, cut at peak, ease-out of clip B; 0.5–1 s | ✅ `mtl.smooth-zoom-transition` |
-| 6 | **Whip pan / swipe** | Lifestyle and fashion short-form | 6–10 frames of fast horizontal travel with heavy motion blur across the cut | ⏳ needs `position` keyframes and blur |
-| 7 | **Ken Burns pan / drift** | Documentaries | Slow diagonal drift combined with the push-in | ⏳ needs `position` keyframes |
-| 8 | **Slide-in with blur** | Johnny Harris-style photo entrances | Photo drops in from the top, blurred while moving, settles sharp | ⏳ needs `position` + blur |
-| 9 | **Spin transition** | CapCut trend lists | 180–360° rotation with zoom across the cut | ⏳ needs `rotation` keyframes |
-| 10 | **Fade / dip blend** | Storytelling and cinematic edits | Cross-dissolve or dip-to-black/white, 8–16 frames | ⏳ needs `opacity` keyframes |
+| 6 | **Whip pan / swipe** | Lifestyle and fashion short-form | 6–10 frames of fast horizontal travel with heavy motion blur across the cut | ✅ `mtl.whip-pan-transition` (MPF 1.1) |
+| 7 | **Ken Burns pan / drift** | Documentaries | Slow diagonal drift combined with the push-in | ✅ `mtl.ken-burns-drift` (MPF 1.1) |
+| 8 | **Slide-in with blur** | Johnny Harris-style photo entrances | Photo drops in from the top, blurred while moving, settles sharp | ✅ `mtl.photo-slide-in` (MPF 1.1) |
+| 9 | **Spin transition** | CapCut trend lists | 180–360° rotation with zoom across the cut | ⏳ in MPF 1.1, but ComfyUI core has no arbitrary rotation node |
+| 10 | **Fade / dip blend** | Storytelling and cinematic edits | Cross-dissolve or dip-to-black/white, 8–16 frames | ✅ `mtl.crossfade-transition`, `mtl.dip-to-black-transition` (MPF 1.1) |
 | 11 | **Velocity / speed ramp** | Montage and car/dance edits | Slow → fast → slow time remap on a video clip | ⏳ needs video inputs (MPF 1.0 inputs are images) |
 | 12 | **Glitch / RGB split** | High-energy edits | 2–6 frames of channel offset, flicker and slice displacement | ⏳ needs per-channel offset; may need a custom node |
-| 13 | **Camera shake** | Impact moments, hype edits | Short, decaying random offset (and slight rotation) | ⏳ needs `position` + `rotation` |
+| 13 | **Camera shake** | Impact moments, hype edits | Short, decaying random offset (and slight rotation) | ✅ `mtl.camera-shake` (MPF 1.1, translation only; rotation blocked as above) |
 | 14 | **Film texture: grain, light leak, burn, gate weave** | Documentary texture (Johnny Harris), analogue-look Reels | Overlay assets blended over footage; subtle frame jitter | ⏳ needs overlay assets + blend modes + `opacity` |
 | 15 | **Word-by-word captions** | Hormozi-style shorts | 2–4 words on screen, active word highlighted, pop-in scale | ⏳ text animation category; needs a text renderer |
 | 16 | **Parallax (2.5D photo)** | Vox-style explainers | Foreground cut-out moves faster than background | ⏳ needs layer masks and `position` |
@@ -39,16 +39,17 @@ energy" pack and a slower "documentary" pack.
 
 ## What blocks the rest of the catalogue
 
-MPF 1.0 motion definitions only animate `scale` on a centred crop. Styles 6–16 need one or more of:
+MPF 1.1 (approved 2026-12-09, see `docs/standards/MPF-1.1.md`) added position, rotation, opacity and layer
+stacking. Ten of the 16 styles are now built. What remains:
 
-1. `position`, `rotation` and `opacity` tracks (the spec already plans these for a minor version, MPF 1.1).
-2. Motion blur and per-channel offsets in the ComfyUI build (check whether core nodes are enough before
-   proposing a custom node).
-3. Video inputs, for speed ramps.
-4. Overlay assets with blend modes, for film texture. These are paid-asset candidates and need rights
-   cleared before they go anywhere public.
-
-Changing the MPF schema needs the product owner's approval (see `CLAUDE.md`), so this is listed as a decision.
+1. **Rotation in ComfyUI** (spin transitions, rotating shake): no core node rotates by an arbitrary angle, so this
+   needs a vetted custom node. Needs approval.
+2. **Per-channel offsets** (glitch / RGB split): check whether core nodes can split and shift channels before
+   proposing a custom node.
+3. **Video inputs** (speed ramps): MPF inputs are still images.
+4. **Overlay assets with blend modes** (film grain, light leaks, burns): paid-asset candidates; rights must be
+   cleared before anything public.
+5. **Text rendering** (word-by-word captions) and **masks** (2.5D parallax).
 
 ## Sources
 
