@@ -1,0 +1,14 @@
+{
+  "pack_format": "1.0",
+  "id": "mtl.pack.transitions-essentials",
+  "name": "Transitions Essentials",
+  "version": "0.1.0",
+  "visibility": "free",
+  "description": "The four transitions most edits need: a zoom punch-through, a whip pan, a crossfade and a dip to black.",
+  "packages": [
+    { "id": "mtl.smooth-zoom-transition", "version": "0.1.0" },
+    { "id": "mtl.whip-pan-transition", "version": "0.1.0" },
+    { "id": "mtl.crossfade-transition", "version": "0.1.0" },
+    { "id": "mtl.dip-to-black-transition", "version": "0.1.0" }
+  ]
+}
