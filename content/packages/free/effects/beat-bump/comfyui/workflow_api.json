@@ -1,0 +1,964 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "mtl_test_a.png"
+    },
+    "_meta": {
+      "title": "Input: image_a"
+    }
+  },
+  "2": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "center"
+    },
+    "_meta": {
+      "title": "Fit image_a to 1080x1920"
+    }
+  },
+  "3": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 40,
+        "y": 71,
+        "width": 1000,
+        "height": 1778
+      }
+    },
+    "_meta": {
+      "title": "Frame 01 crop (image_a x1.080)"
+    }
+  },
+  "4": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "3",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 01 scale"
+    }
+  },
+  "5": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 28,
+        "y": 51,
+        "width": 1023,
+        "height": 1818
+      }
+    },
+    "_meta": {
+      "title": "Frame 02 crop (image_a x1.056)"
+    }
+  },
+  "6": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "5",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 02 scale"
+    }
+  },
+  "7": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 19,
+        "y": 35,
+        "width": 1041,
+        "height": 1850
+      }
+    },
+    "_meta": {
+      "title": "Frame 03 crop (image_a x1.038)"
+    }
+  },
+  "8": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "7",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 03 scale"
+    }
+  },
+  "9": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 12,
+        "y": 22,
+        "width": 1055,
+        "height": 1876
+      }
+    },
+    "_meta": {
+      "title": "Frame 04 crop (image_a x1.024)"
+    }
+  },
+  "10": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "9",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 04 scale"
+    }
+  },
+  "11": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 7,
+        "y": 13,
+        "width": 1065,
+        "height": 1894
+      }
+    },
+    "_meta": {
+      "title": "Frame 05 crop (image_a x1.014)"
+    }
+  },
+  "12": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "11",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 05 scale"
+    }
+  },
+  "13": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 4,
+        "y": 6,
+        "width": 1072,
+        "height": 1907
+      }
+    },
+    "_meta": {
+      "title": "Frame 06 crop (image_a x1.007)"
+    }
+  },
+  "14": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "13",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 06 scale"
+    }
+  },
+  "15": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 1,
+        "y": 3,
+        "width": 1077,
+        "height": 1914
+      }
+    },
+    "_meta": {
+      "title": "Frame 07 crop (image_a x1.003)"
+    }
+  },
+  "16": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "15",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 07 scale"
+    }
+  },
+  "17": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 1,
+        "width": 1079,
+        "height": 1918
+      }
+    },
+    "_meta": {
+      "title": "Frame 08 crop (image_a x1.001)"
+    }
+  },
+  "18": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "17",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 08 scale"
+    }
+  },
+  "19": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 09 crop (image_a x1.000)"
+    }
+  },
+  "20": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "19",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 09 scale"
+    }
+  },
+  "21": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 10 crop (image_a x1.000)"
+    }
+  },
+  "22": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "21",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 10 scale"
+    }
+  },
+  "23": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 11 crop (image_a x1.000)"
+    }
+  },
+  "24": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "23",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 11 scale"
+    }
+  },
+  "25": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 12 crop (image_a x1.000)"
+    }
+  },
+  "26": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "25",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 12 scale"
+    }
+  },
+  "27": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 40,
+        "y": 71,
+        "width": 1000,
+        "height": 1778
+      }
+    },
+    "_meta": {
+      "title": "Frame 13 crop (image_a x1.080)"
+    }
+  },
+  "28": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "27",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 13 scale"
+    }
+  },
+  "29": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 28,
+        "y": 51,
+        "width": 1023,
+        "height": 1818
+      }
+    },
+    "_meta": {
+      "title": "Frame 14 crop (image_a x1.056)"
+    }
+  },
+  "30": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "29",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 14 scale"
+    }
+  },
+  "31": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 19,
+        "y": 35,
+        "width": 1041,
+        "height": 1850
+      }
+    },
+    "_meta": {
+      "title": "Frame 15 crop (image_a x1.038)"
+    }
+  },
+  "32": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "31",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 15 scale"
+    }
+  },
+  "33": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 12,
+        "y": 22,
+        "width": 1055,
+        "height": 1876
+      }
+    },
+    "_meta": {
+      "title": "Frame 16 crop (image_a x1.024)"
+    }
+  },
+  "34": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "33",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 16 scale"
+    }
+  },
+  "35": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 7,
+        "y": 13,
+        "width": 1065,
+        "height": 1894
+      }
+    },
+    "_meta": {
+      "title": "Frame 17 crop (image_a x1.014)"
+    }
+  },
+  "36": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "35",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 17 scale"
+    }
+  },
+  "37": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 4,
+        "y": 6,
+        "width": 1072,
+        "height": 1907
+      }
+    },
+    "_meta": {
+      "title": "Frame 18 crop (image_a x1.007)"
+    }
+  },
+  "38": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "37",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 18 scale"
+    }
+  },
+  "39": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 1,
+        "y": 3,
+        "width": 1077,
+        "height": 1914
+      }
+    },
+    "_meta": {
+      "title": "Frame 19 crop (image_a x1.003)"
+    }
+  },
+  "40": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "39",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 19 scale"
+    }
+  },
+  "41": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 1,
+        "width": 1079,
+        "height": 1918
+      }
+    },
+    "_meta": {
+      "title": "Frame 20 crop (image_a x1.001)"
+    }
+  },
+  "42": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "41",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 20 scale"
+    }
+  },
+  "43": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 21 crop (image_a x1.000)"
+    }
+  },
+  "44": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "43",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 21 scale"
+    }
+  },
+  "45": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 22 crop (image_a x1.000)"
+    }
+  },
+  "46": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "45",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 22 scale"
+    }
+  },
+  "47": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 23 crop (image_a x1.000)"
+    }
+  },
+  "48": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "47",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 23 scale"
+    }
+  },
+  "49": {
+    "class_type": "ImageCropV2",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "_meta": {
+      "title": "Frame 24 crop (image_a x1.000)"
+    }
+  },
+  "50": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "49",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1080,
+      "height": 1920,
+      "crop": "disabled"
+    },
+    "_meta": {
+      "title": "Frame 24 scale"
+    }
+  },
+  "51": {
+    "class_type": "BatchImagesNode",
+    "inputs": {
+      "images.image0": [
+        "4",
+        0
+      ],
+      "images.image1": [
+        "6",
+        0
+      ],
+      "images.image2": [
+        "8",
+        0
+      ],
+      "images.image3": [
+        "10",
+        0
+      ],
+      "images.image4": [
+        "12",
+        0
+      ],
+      "images.image5": [
+        "14",
+        0
+      ],
+      "images.image6": [
+        "16",
+        0
+      ],
+      "images.image7": [
+        "18",
+        0
+      ],
+      "images.image8": [
+        "20",
+        0
+      ],
+      "images.image9": [
+        "22",
+        0
+      ],
+      "images.image10": [
+        "24",
+        0
+      ],
+      "images.image11": [
+        "26",
+        0
+      ],
+      "images.image12": [
+        "28",
+        0
+      ],
+      "images.image13": [
+        "30",
+        0
+      ],
+      "images.image14": [
+        "32",
+        0
+      ],
+      "images.image15": [
+        "34",
+        0
+      ],
+      "images.image16": [
+        "36",
+        0
+      ],
+      "images.image17": [
+        "38",
+        0
+      ],
+      "images.image18": [
+        "40",
+        0
+      ],
+      "images.image19": [
+        "42",
+        0
+      ],
+      "images.image20": [
+        "44",
+        0
+      ],
+      "images.image21": [
+        "46",
+        0
+      ],
+      "images.image22": [
+        "48",
+        0
+      ],
+      "images.image23": [
+        "50",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Batch frames 1-24"
+    }
+  },
+  "52": {
+    "class_type": "SaveAnimatedWEBP",
+    "inputs": {
+      "images": [
+        "51",
+        0
+      ],
+      "filename_prefix": "mtl/beat-bump",
+      "fps": 24,
+      "lossless": false,
+      "quality": 90,
+      "method": "default"
+    },
+    "_meta": {
+      "title": "Save animated WebP"
+    }
+  }
+}
