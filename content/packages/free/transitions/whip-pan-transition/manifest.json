@@ -1,0 +1,237 @@
+{
+  "format": "mpf",
+  "format_version": "1.1.0",
+  "id": "mtl.whip-pan-transition",
+  "name": "Whip Pan Transition",
+  "version": "0.1.0",
+  "publisher": {
+    "id": "mtl",
+    "name": "MTL Motion Library"
+  },
+  "category": "transition",
+  "description": "Clip A whips out to the left as clip B whips in from the right, with an ease-in-out and motion blur. A half-second swipe transition built from core ComfyUI nodes.",
+  "tags": [
+    "whip-pan",
+    "swipe",
+    "transition",
+    "motion-blur",
+    "vertical"
+  ],
+  "visibility": "free",
+  "motion": {
+    "definition": "motion/definition.json",
+    "duration_seconds": 0.5,
+    "fps": 24,
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "inputs": [
+      {
+        "id": "image_a",
+        "type": "image",
+        "required": true,
+        "description": "Outgoing shot. Any aspect ratio; it is centre-cropped to the output size.",
+        "bindings": [
+          {
+            "host": "comfyui",
+            "node_id": "1",
+            "input": "image"
+          }
+        ]
+      },
+      {
+        "id": "image_b",
+        "type": "image",
+        "required": true,
+        "description": "Incoming shot. Any aspect ratio; it is centre-cropped to the output size.",
+        "bindings": [
+          {
+            "host": "comfyui",
+            "node_id": "3",
+            "input": "image"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "id": "frames",
+        "type": "image-sequence",
+        "format": "webp-animated",
+        "description": "12 frames at 1080x1920, saved as an animated WebP in ComfyUI's output folder under mtl/."
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "id": "motion_blur_samples",
+      "name": "Motion blur samples",
+      "description": "Instants averaged per frame while the image moves. More samples give a smoother smear and a bigger workflow.",
+      "type": "integer",
+      "scope": "build",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "id": "shutter_angle",
+      "name": "Shutter angle",
+      "description": "How much of each frame's movement is smeared. 180° matches a film camera.",
+      "type": "number",
+      "scope": "build",
+      "default": 180,
+      "min": 0,
+      "max": 360,
+      "step": 15,
+      "unit": "deg"
+    },
+    {
+      "id": "webp_quality",
+      "name": "WebP quality",
+      "type": "integer",
+      "scope": "host",
+      "default": 90,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "bindings": [
+        {
+          "host": "comfyui",
+          "node_id": "379",
+          "input": "quality"
+        }
+      ]
+    }
+  ],
+  "hosts": [
+    {
+      "adapter": "comfyui",
+      "support_type": "workflow-only",
+      "workflow": "comfyui/workflow.json",
+      "workflow_api": "comfyui/workflow_api.json",
+      "required_nodes": [
+        {
+          "class_type": "LoadImage",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageScale",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageCropV2",
+          "source": "core"
+        },
+        {
+          "class_type": "EmptyImage",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageCompositeMasked",
+          "source": "core"
+        },
+        {
+          "class_type": "ImageBlend",
+          "source": "core"
+        },
+        {
+          "class_type": "BatchImagesNode",
+          "source": "core"
+        },
+        {
+          "class_type": "SaveAnimatedWEBP",
+          "source": "core"
+        }
+      ],
+      "compatibility": {
+        "min_version": "0.47.0",
+        "tested": [
+          {
+            "host_version": "0.47.0",
+            "date": "2026-12-09",
+            "os": "linux",
+            "device": "cpu",
+            "evidence": "tests/comfyui-0.47.0-cpu.json"
+          }
+        ]
+      }
+    }
+  ],
+  "preview": {
+    "thumbnail": "preview/thumbnail.webp",
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  },
+  "dependencies": [],
+  "license": {
+    "type": "proprietary",
+    "file": "LICENSE.txt"
+  },
+  "sdk": {
+    "minimum_version": "0.2.0"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "sha256": "d788a3e5a2e0ca9f5fd90164f94ebdd888b8e88dc24e3617df3cf9e436e2b2f5",
+      "size": 2531
+    },
+    {
+      "path": "CHANGELOG.md",
+      "role": "changelog",
+      "sha256": "23c50b9c8655c4e8727a3c62a3deebdd6411b6a1fe1ae3f2d416f9249a255fce",
+      "size": 142
+    },
+    {
+      "path": "LICENSE.txt",
+      "role": "license",
+      "sha256": "335a8a92cb7ac33f029752e207b6b77d8179d7c5484e111212dd0b44b61a10db",
+      "size": 515
+    },
+    {
+      "path": "motion/definition.json",
+      "role": "motion-definition",
+      "sha256": "28705ed1748a30ae23d2597d65a23adf76d6cd7160d7cdebe9fc7a57b55df65c",
+      "size": 729
+    },
+    {
+      "path": "comfyui/workflow.json",
+      "role": "workflow",
+      "sha256": "44ae774bbf4e9b3ef405cd002e651b946bba016caeba765ac5329fa4dcd7ddb1",
+      "size": 653830
+    },
+    {
+      "path": "comfyui/workflow_api.json",
+      "role": "workflow-api",
+      "sha256": "7c68b35a91a2bf625abecbfd05f3d08024a5749e4f68caf087603a3a1612a9a8",
+      "size": 112613
+    },
+    {
+      "path": "preview/thumbnail.webp",
+      "role": "preview-thumbnail",
+      "sha256": "cc7f2af82ada41422fc29810aa8ab5818a229e1b3c147d4071b95728b4ea0b88",
+      "size": 6220
+    },
+    {
+      "path": "preview/poster.webp",
+      "role": "preview-poster",
+      "sha256": "08fabbb15e54a20343b16c1e2958debe2862581c66bbc65f990197730fb429dd",
+      "size": 350916
+    },
+    {
+      "path": "preview/preview.mp4",
+      "role": "preview-video",
+      "sha256": "26adc0a30b0e146ff26137cc853f6edf8b6efd46f92fb779981b8c0ed729fcea",
+      "size": 171769
+    },
+    {
+      "path": "tests/comfyui-0.47.0-cpu.json",
+      "role": "test-evidence",
+      "sha256": "c2f0ec5255e2e5f835f7ad254a1252fce962c4edb00e9db2b77c2e2c7f9a22bb",
+      "size": 753
+    }
+  ]
+}
