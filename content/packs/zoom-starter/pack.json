@@ -1,0 +1,15 @@
+{
+  "pack_format": "1.0",
+  "id": "mtl.pack.zoom-starter",
+  "name": "Zoom Starter Pack",
+  "version": "0.1.0",
+  "visibility": "free",
+  "description": "Every free zoom motion in the library: a transition, three camera moves and a beat effect. All 1080 × 1920, 24 fps, core ComfyUI nodes only.",
+  "packages": [
+    { "id": "mtl.smooth-zoom-transition", "version": "0.1.0" },
+    { "id": "mtl.punch-in-cut", "version": "0.1.0" },
+    { "id": "mtl.slow-push-in", "version": "0.1.0" },
+    { "id": "mtl.zoom-out-reveal", "version": "0.1.0" },
+    { "id": "mtl.beat-bump", "version": "0.1.0" }
+  ]
+}

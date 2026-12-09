@@ -1,0 +1,12 @@
+{
+  "pack_format": "1.0",
+  "id": "mtl.pack.documentary-stills",
+  "name": "Documentary Stills",
+  "version": "0.1.0",
+  "visibility": "free",
+  "description": "Slow camera moves that bring still photos to life in video essays and documentaries: a Ken Burns push-in and a zoom-out reveal.",
+  "packages": [
+    { "id": "mtl.slow-push-in", "version": "0.1.0" },
+    { "id": "mtl.zoom-out-reveal", "version": "0.1.0" }
+  ]
+}
